@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- 手順10：保存した話を読むリーダー（4.6）。外部のサーバーから何も読み込まない -->
+    <title>保存ページリーダー</title>
+    <!-- 手順11：ホーム画面に追加したときの名前・アイコン・色 -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="リーダー" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#2f3e46" />
+    <style>
+      :root {
+        --ui: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+        --text: "Hiragino Mincho ProN", "Yu Mincho", serif;
+        --accent: #2f3e46;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 40em;
+        padding: 0 16px calc(120px + env(safe-area-inset-bottom));
+        font-family: var(--ui);
+        color: #222;
+        background: #fbfaf7;
+        -webkit-text-size-adjust: 100%;
+      }
+      a { color: #1d5fa8; }
+      .r-bar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 0 -16px 16px;
+        padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 15px;
+      }
+      .r-bar a { color: #cfe8ff; text-decoration: none; white-space: nowrap; }
+      .r-bar-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; }
+      .r-button {
+        display: inline-block;
+        padding: 10px 14px;
+        border: none;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        font: 15px/1.4 var(--ui);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .r-sub { background: #e4e9ec; color: #222; }
+      .r-danger { background: #fff; color: #b3261e; border: 1px solid #e0b4b0; }
+      .r-disabled { background: #eee; color: #999; cursor: default; }
+      .r-file { display: none; }
+      .r-import { margin: 8px 0 24px; }
+      .r-note, .r-meta { color: #666; font-size: 14px; }
+      .r-message { font-size: 14px; }
+      .r-empty { color: #666; }
+      .r-work { background: #fff; border: 1px solid #e2e2e2; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+      .r-work h2 { font-size: 17px; margin: 0 0 4px; }
+      .r-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .r-help { margin-top: 32px; font-size: 14px; color: #444; }
+      .r-toc { padding-left: 1.2em; line-height: 2.2; }
+      .r-toc .r-gap { list-style: none; color: #999; font-size: 13px; }
+      .r-current { font-weight: bold; }
+      .r-mark { color: #b35c00; font-weight: normal; font-size: 13px; }
+      /* 本文（横書き・縦スクロール） */
+      .r-episode { font-family: var(--text); font-size: 18px; line-height: 1.9; }
+      .p-novel__title { font-size: 1.3em; margin: 0.5em 0 1.5em; }
+      .p-novel__text p { margin: 0; }
+      rt { font-size: 0.5em; }
+      .r-nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 3em; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-C8t5rSS_.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      // 名前を調べる仕組み（src/main.ts）は、本文を入れてから start を呼ぶので、読み込んだときには起動しない
+      window.__NOVEL_LOOKUP_MANUAL_START__ = true;
+    </script>
+  </body>
+</html>

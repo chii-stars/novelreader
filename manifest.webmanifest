@@ -1,0 +1,15 @@
+{
+  "name": "保存ページリーダー",
+  "short_name": "リーダー",
+  "description": "自分で保存した小説の話を読み、登場人物の名前を調べるリーダー",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#2f3e46",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
